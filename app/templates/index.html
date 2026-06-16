@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-wrapper">
+
+    <div class="dashboard-header">
+        <h2>My Prep Dashboard</h2>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card streak">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-value">{{ streak }}</span>
+            <span class="stat-label">Day Streak</span>
+        </div>
+        <div class="stat-card due">
+            <span class="stat-icon">📅</span>
+            <span class="stat-value">{{ due_today }}</span>
+            <span class="stat-label">Due Today</span>
+        </div>
+        <div class="stat-card mastered">
+            <span class="stat-icon">✅</span>
+            <span class="stat-value">{{ mastered }}</span>
+            <span class="stat-label">Mastered</span>
+        </div>
+        <div class="stat-card overdue">
+            <span class="stat-icon">⏰</span>
+            <span class="stat-value">{{ overdue }}</span>
+            <span class="stat-label">Overdue</span>
+        </div>
+    </div>
+
+    <!-- Topics Table -->
+    <table class="prep-table">
+        <thead>
+            <tr>
+                <th>Topic</th>
+                <th>Domain</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+                <th>Mastery</th>
+                <th>Last Touched</th>
+                <th>Deadline</th>
+                <th>Next Review</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prep in preps %}
+            <tr>
+                <td><strong>{{ prep.topic }}</strong></td>
+                <td><span class="text-muted">{{ prep.domain }}</span></td>
+                <td>
+                    {% if prep.difficulty == 'Easy' %}
+                        <span class="badge badge-easy">Easy</span>
+                    {% elif prep.difficulty == 'Medium' %}
+                        <span class="badge badge-medium">Medium</span>
+                    {% else %}
+                        <span class="badge badge-hard">Hard</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if prep.status == 'Ongoing' %}
+                        <span class="badge badge-ongoing">Ongoing</span>
+                    {% elif prep.status == 'Completed' %}
+                        <span class="badge badge-completed">Completed</span>
+                    {% else %}
+                        <span class="badge badge-notstarted">Not Started</span>
+                    {% endif %}
+                </td>
+                <td><span class="text-muted">Level {{ prep.mastered }}</span></td>
+                <td><span class="text-muted">{{ prep.last_touched if prep.last_touched else '—' }}</span></td>
+                <td><span class="text-muted">{{ prep.deadline if prep.deadline else '—' }}</span></td>
+                <td><span class="text-muted">{{ prep.next_review_date.strftime('%Y-%m-%d') }}</span></td>
+                <td>
+                    <div class="actions-cell">
+                        <a href="{{ url_for('edit_topic', topic_id=prep.id) }}">
+                            <button class="btn-edit">Edit</button>
+                        </a>
+                        <form action="{{ url_for('delete_topic', topic_id=prep.id) }}" method="POST"
+                            onsubmit="return confirm('Delete {{ prep.topic }}?')">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" style="text-align:center; padding: 40px; color: var(--text-muted);">
+                    No topics yet — click <strong>+ Add Topic</strong> to get started.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

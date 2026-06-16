@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Edit — {{ prep.topic }}</h2>
+    <form method="POST" action="" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.topic.label(class_="form-label") }}
+            {{ form.topic(class_="form-control") }}
+            {% for error in form.topic.errors %}
+                <span style="color: var(--danger); font-size: 12px;">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.domain.label(class_="form-label") }}
+            {{ form.domain(class_="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.difficulty.label(class_="form-label") }}
+            {{ form.difficulty(class_="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.status.label(class_="form-label") }}
+            {{ form.status(class_="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.mastered.label(class_="form-label") }}
+            {{ form.mastered(class_="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.last_touched.label(class_="form-label") }}
+            {{ form.last_touched(class_="form-control", type="date") }}
+        </div>
+        <div class="form-group">
+            {{ form.deadline.label(class_="form-label") }}
+            {{ form.deadline(class_="form-control", type="date") }}
+        </div>
+        <div class="form-group" style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+            {{ form.submit(class_="btn-submit", value="Save Changes") }}
+            <a href="{{ url_for('index') }}" class="auth-link">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

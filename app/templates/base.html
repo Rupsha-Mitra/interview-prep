@@ -1,0 +1,41 @@
+<html>
+<head>
+    {% if title %}
+    <title>{{ title }} — Interview Prep Tracker</title>
+    {% else %}
+    <title>Interview Prep Tracker</title>
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h3><span>⬡</span> Prep Tracker</h3>
+        </div>
+        <div class="nav-content">
+            <ul>
+                <a href="{{ url_for('index') }}"><li>Dashboard</li></a>
+                <a href="{{ url_for('study_session') }}"><li>Start Session</li></a>
+                <a href="{{ url_for('add_prep') }}"><li>Add Topic</li></a>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul class="flashes">
+            {% for message in messages %}
+            <li class="flash-message">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

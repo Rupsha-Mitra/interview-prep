@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="session-wrapper">
+
+    {% if card is none %}
+        <div class="session-end-card">
+            {% if total == 0 %}
+                <div style="font-size:48px; margin-bottom:16px;">🎉</div>
+                <h2>You're all caught up!</h2>
+                <p>No topics are due for review today. Come back tomorrow.</p>
+            {% else %}
+                <div style="font-size:48px; margin-bottom:16px;">✅</div>
+                <h2>Session complete!</h2>
+                <p>You reviewed all <strong style="color: var(--text-primary);">{{ total }}</strong> topics due today. Great work.</p>
+            {% endif %}
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+
+    {% else %}
+        {% set reviewed = total - remaining %}
+
+        <!-- Progress -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="text-muted">{{ reviewed }} of {{ total }} reviewed</span>
+            <span class="text-muted">{{ remaining }} left</span>
+        </div>
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" style="width: {{ (reviewed / total * 100) | round | int }}%;"> </div>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="flashcard">
+            <div class="flashcard-tags">
+                <span class="badge badge-ongoing">{{ card.domain }}</span>
+                {% if card.difficulty == 'Easy' %}
+                    <span class="badge badge-easy">Easy</span>
+                {% elif card.difficulty == 'Medium' %}
+                    <span class="badge badge-medium">Medium</span>
+                {% else %}
+                    <span class="badge badge-hard">Hard</span>
+                {% endif %}
+            </div>
+
+            <h2>{{ card.topic }}</h2>
+            <p class="mastery-hint">Mastery level {{ card.mastered }} / 5</p>
+            <p class="mastery-hint">{{ card.consecutive_correct }}/3 reviews until next mastery level</p>
+
+            <input type="checkbox" id="reveal-toggle" style="display:none;">
+
+            <div class="reveal-details">
+                <p><strong>Status:</strong> {{ card.status }}</p>
+                <p><strong>Deadline:</strong> {{ card.deadline if card.deadline else 'Not set' }}</p>
+                <p><strong>Current interval:</strong> {{ card.interval }} day(s)</p>
+                <p><strong>Ease factor:</strong> {{ card.ease_factor }}</p>
+            </div>
+
+            <label for="reveal-toggle" class="reveal-btn">Reveal Details</label>
+
+            <div class="action-buttons">
+                <form action="{{ url_for('review_prep', prep_id=card.id, action='remembered') }}" method="POST">
+                    <button type="submit" class="btn-got-it">👍 Got it</button>
+                </form>
+                <form action="{{ url_for('review_prep', prep_id=card.id, action='forgot') }}" method="POST">
+                    <button type="submit" class="btn-forgot">👎 Forgot</button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
