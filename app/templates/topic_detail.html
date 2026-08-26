@@ -148,7 +148,7 @@
 </div>
 
 <script>
-    const topicId = {{ prep.id }};
+    const topicId = parseInt("{{ prep.id }}");
 
     function appendMessage(role, text) {
         const container = document.getElementById('chat-messages');
