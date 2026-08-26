@@ -1,4 +1,5 @@
 <html>
+
 <head>
     {% if title %}
     <title>{{ title }} — Interview Prep Tracker</title>
@@ -10,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="logo">
@@ -17,9 +19,27 @@
         </div>
         <div class="nav-content">
             <ul>
-                <a href="{{ url_for('index') }}"><li>Dashboard</li></a>
-                <a href="{{ url_for('study_session') }}"><li>Start Session</li></a>
-                <a href="{{ url_for('add_prep') }}"><li>Add Topic</li></a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('index') }}">
+                    <li>Dashboard</li>
+                </a>
+                <a href="{{ url_for('study_session') }}">
+                    <li>Start Session</li>
+                </a>
+                <a href="{{ url_for('add_prep') }}">
+                    <li>Add Topic</li>
+                </a>
+                <a href="{{ url_for('logout') }}">
+                    <li>Logout</li>
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}">
+                    <li>Login</li>
+                </a>
+                <a href="{{ url_for('register') }}">
+                    <li>Register</li>
+                </a>
+                {% endif %}
             </ul>
         </div>
     </nav>
@@ -38,4 +58,5 @@
 
     {% block content %}{% endblock %}
 </body>
+
 </html>

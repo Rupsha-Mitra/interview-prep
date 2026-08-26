@@ -5,6 +5,7 @@
 
     <div class="dashboard-header">
         <h2>My Prep Dashboard</h2>
+        <a href="{{ url_for('add_prep') }}" class="btn btn-primary">+ Add Topic</a>
     </div>
 
     <!-- Stats Bar -->
@@ -49,7 +50,12 @@
         <tbody>
             {% for prep in preps %}
             <tr>
-                <td><strong>{{ prep.topic }}</strong></td>
+                <td>
+                    <a href="{{ url_for('topic_detail', topic_id=prep.id) }}"
+                       style="color:var(--text-primary); text-decoration:none; font-weight:600;">
+                        {{ prep.topic }}
+                    </a>
+                </td>
                 <td><span class="text-muted">{{ prep.domain }}</span></td>
                 <td>
                     {% if prep.difficulty == 'Easy' %}
@@ -87,7 +93,7 @@
             </tr>
             {% else %}
             <tr>
-                <td colspan="9" style="text-align:center; padding: 40px; color: var(--text-muted);">
+                <td colspan="9" style="text-align:center; padding:40px; color:var(--text-muted);">
                     No topics yet — click <strong>+ Add Topic</strong> to get started.
                 </td>
             </tr>

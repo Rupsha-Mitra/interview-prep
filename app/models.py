@@ -5,8 +5,10 @@ from datetime import date
 from app import db 
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timezone
+from flask_login import UserMixin
+from app import login_manager
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
     
     # nullable=False is automatically assumed by SQLAlchemy 2.0 because we used [str] instead of [Optional[str]]
@@ -28,6 +30,11 @@ class User(db.Model):
 
     def __repr__(self):
         return f'<User: {self.username}>'
+    
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
+
     
 
 class Prep(db.Model):
